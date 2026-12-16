@@ -38,7 +38,7 @@ Route::get('/__migrate', function (\Illuminate\Http\Request $request) {
         \Illuminate\Support\Facades\Artisan::call('db:seed', ['--class' => 'Database\Seeders\CountryStateCityTableSeeder', '--force' => true]);
     } elseif ($action === 'status') {
         \Illuminate\Support\Facades\Artisan::call('migrate:status');
-        return response(\Illuminate\Support\Facades\Artisan::output() . "\nTABLES: " . implode(',', \Illuminate\Support\Facades\Schema::getTableListing()), 200, ['Content-Type' => 'text/plain']);
+        return response(\Illuminate\Support\Facades\Artisan::output() . "\nTABLES: " . implode(',', array_column(\Illuminate\Support\Facades\DB::select("select tablename from pg_tables where schemaname='public' order by tablename"), 'tablename')), 200, ['Content-Type' => 'text/plain']);
     } else {
         abort(400);
     }
