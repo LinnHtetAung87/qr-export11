@@ -22,3 +22,21 @@ Route::get('/', function () {
 require __DIR__.'/auth.php';
 // Admin Routes
 require('admin.php');
+// Temporary token-protected migration endpoint (removed after use).
+Route::get('/__migrate', function (\Illuminate\Http\Request $request) {
+    $token = env('MIGRATE_TOKEN_V2');
+    if (!$token || !hash_equals($token, (string) $request->header('X-Migrate-Token'))) {
+        abort(403);
+    }
+    $action = $request->input('action', 'migrate');
+    if ($action === 'migrate') {
+        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+    } elseif ($action === 'seed-permissions') {
+        \Illuminate\Support\Facades\Artisan::call('db:seed', ['--class' => 'Database\Seeders\PermissionTableSeeder', '--force' => true]);
+    } elseif ($action === 'seed-countries') {
+        \Illuminate\Support\Facades\Artisan::call('db:seed', ['--class' => 'Database\Seeders\CountryStateCityTableSeeder', '--force' => true]);
+    } else {
+        abort(400);
+    }
+    return response(\Illuminate\Support\Facades\Artisan::output(), 200, ['Content-Type' => 'text/plain']);
+});
