@@ -44,6 +44,6 @@ Route::get('/__migrate', function (\Illuminate\Http\Request $request) {
     }
     return response(\Illuminate\Support\Facades\Artisan::output(), 200, ['Content-Type' => 'text/plain']);
     } catch (\Throwable $e) {
-        return response(get_class($e) . ': ' . $e->getMessage(), 500, ['Content-Type' => 'text/plain']);
+        $msg = get_class($e) . ': ' . $e->getMessage(); $prev = $e->getPrevious(); while ($prev) { $msg .= "\nPREV: " . get_class($prev) . ': ' . $prev->getMessage(); $prev = $prev->getPrevious(); } return response($msg, 500, ['Content-Type' => 'text/plain']);
     }
 });
