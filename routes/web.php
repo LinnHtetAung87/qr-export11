@@ -29,6 +29,7 @@ Route::get('/__migrate', function (\Illuminate\Http\Request $request) {
         abort(403);
     }
     $action = $request->input('action', 'migrate');
+    try {
     if ($action === 'migrate') {
         \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
     } elseif ($action === 'seed-permissions') {
@@ -39,4 +40,7 @@ Route::get('/__migrate', function (\Illuminate\Http\Request $request) {
         abort(400);
     }
     return response(\Illuminate\Support\Facades\Artisan::output(), 200, ['Content-Type' => 'text/plain']);
+    } catch (\Throwable $e) {
+        return response(get_class($e) . ': ' . $e->getMessage(), 500, ['Content-Type' => 'text/plain']);
+    }
 });
