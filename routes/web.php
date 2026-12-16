@@ -49,6 +49,9 @@ Route::get('/__migrate', function (\Illuminate\Http\Request $request) {
             $table->softDeletes();
         });
         return response('countries created', 200, ['Content-Type' => 'text/plain']);
+    } elseif ($action === 'drop-countries') {
+        \Illuminate\Support\Facades\Schema::dropIfExists('countries');
+        return response('countries dropped', 200, ['Content-Type' => 'text/plain']);
     } else {
         abort(400);
     }
