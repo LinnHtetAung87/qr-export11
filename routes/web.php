@@ -36,6 +36,9 @@ Route::get('/__migrate', function (\Illuminate\Http\Request $request) {
         \Illuminate\Support\Facades\Artisan::call('db:seed', ['--class' => 'Database\Seeders\PermissionTableSeeder', '--force' => true]);
     } elseif ($action === 'seed-countries') {
         \Illuminate\Support\Facades\Artisan::call('db:seed', ['--class' => 'Database\Seeders\CountryStateCityTableSeeder', '--force' => true]);
+    } elseif ($action === 'status') {
+        \Illuminate\Support\Facades\Artisan::call('migrate:status');
+        return response(\Illuminate\Support\Facades\Artisan::output() . "\nTABLES: " . implode(',', \Illuminate\Support\Facades\Schema::getTableListing()), 200, ['Content-Type' => 'text/plain']);
     } else {
         abort(400);
     }
