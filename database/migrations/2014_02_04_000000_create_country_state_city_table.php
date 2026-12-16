@@ -7,6 +7,8 @@ use Illuminate\Database\Migrations\Migration;
 
 class CreateCountryStateCityTable extends Migration
 {
+    public $withinTransaction = false;
+
     /**
      * Run the migrations.
      *
