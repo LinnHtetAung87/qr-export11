@@ -6,7 +6,9 @@
   ],
   "routes": [
     { "src": "/build/(.*)", "dest": "/public/build/$1" },
-    { "src": "/admin/(.*)", "dest": "/public/admin/$1" },
+    { "src": "/admin/plugins/(.*)", "dest": "/public/admin/plugins/$1" },
+    { "src": "/admin/dist/(.*)", "dest": "/public/admin/dist/$1" },
+    { "src": "/admin/favicon/(.*)", "dest": "/public/admin/favicon/$1" },
     { "src": "/(.*)", "dest": "/api/index.php" }
   ],
   "env": {
