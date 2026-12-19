@@ -2,16 +2,16 @@
 
 namespace App\Exports;
 
-use App\Models\User;
+use App\Models\Product;
 use Maatwebsite\Excel\Concerns\FromCollection;
 
-class ExportUser implements 
+class ExportProduct implements FromCollection
 {
     /**
     * @return \Illuminate\Support\Collection
     */
     public function collection()
     {
-        return User::all();
+        return Product::all();
     }
 }
